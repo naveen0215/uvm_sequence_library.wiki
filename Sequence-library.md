@@ -76,7 +76,33 @@ Code snippets for multiple uvm components and objects are shown below.
 
 ## 2. Sequence Library Controls :   
 
-Library behavior is controlled by properties.
+Library behavior is controlled by properties.   
+1. min_random_count : Lower constraint for random number (default 10).
+2. max_random_count : Upper constraint for random number (default 10).
+
+**Selection mode:**  
+* **Syntax : **` uvm_sequence_lib_mode selection_mode` 
+It specifies the mode or the order in which the sequences to be executed.   
+   
+
+
+1. Select rand : The index variable that is randomized to select the next sequence to execute when in `UVM_SEQ_LIB_RAND` mode.  
+2. Select randc : The index variable that is randomized to select the next sequence to execute when in `UVM_SEQ_LIB_RANDC` mode.  
+3. select sequence : Generates an index used to select the next sequence to execute.  Overrides must return a value between 0 and max, inclusive.  Used only for `UVM_SEQ_LIB_USER` selection mode.     
+4. Select item : Generates data items only, no sequence is executed by using `UVM_SEQ_LIB_ITEM` mode.   
+
+
+
+
+    
+
+
+
+
+
+
+ 
+
 
 
 

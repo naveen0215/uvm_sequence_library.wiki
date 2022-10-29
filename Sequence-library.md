@@ -175,11 +175,22 @@ This class must be instantiated and also need to create constructor while using 
                     run_test("test");
                  end
               endmodule
-           
 
 
-![uvm_seq_lib](https://user-images.githubusercontent.com/113417083/198808687-13d24315-90df-4f69-8a52-e220b54f4fe1.png)
-![uvm_seq_lib_report](https://user-images.githubusercontent.com/113417083/198812309-2f6dffb7-b0b0-4e12-bc99-65708933695f.png)
+In the above example, we extended sequence1 and sequence 2 from the uvm_sequence and for that we created a factory in the method by using the create method. Also we extend the class name by my_seq_lib by using UVM inbuild library uvm_sequence_library and after that initializing the Factory registration Macro. Then declaring the constructor method. seq_lib,s1 and s2 are the handles of the sequence library and seq classes. By using the following syntax, created the Factory method handle_name= class_name::type_id::create("handle_name");    
+
+Library behavior is controlled by properties that is `min_random_count` and `max_random_count` and it generates a random number between that range. For the selection of sequences from the library we have selection modes. In this example we used `randc` as a selection mode and we used `init_sequence_library` to include the sequences into our sequence_library which is my_seq_lib in our example.          
+
+* **Output Snap :**
+![uvm_seq_lib](https://user-images.githubusercontent.com/113417083/198808687-13d24315-90df-4f69-8a52-e220b54f4fe1.png) 
+
+            Output 1. Output of different sequences obtained after merging them into a single sequence library.   
+
+![uvm_seq_lib_report](https://user-images.githubusercontent.com/113417083/198815388-4127b4d3-dd8f-4024-8cb9-06ad5741ab8b.png)
+
+                                           Output 2. Output for uvm report. 
+ 
+
 
 
 

@@ -53,7 +53,7 @@ Code snippets for multiple uvm components and objects are shown below.
               . . .
             endclass  
 
-****3. Calling “`uvm_add_to_seq_lib” from testcase:****
+****3. Calling “uvm_add_to_seq_lib” from testcase:****
 
                 class my_test extends uvm_test;
 
@@ -92,17 +92,25 @@ Code snippets for multiple uvm components and objects are shown below.
 ## 2. Sequence Library Controls :   
 
 Library behavior is controlled by properties.   
-1. min_random_count : Lower constraint for random number (default 10).
-2. max_random_count : Upper constraint for random number (default 10).
+1. `min_random_count` : Lower constraint for random number (default 10).
+2. `max_random_count` : Upper constraint for random number (default 10).
 
 **Selection mode:**  
-* **Syntax : **` uvm_sequence_lib_mode selection_mode` 
-It specifies the mode or the order in which the sequences to be executed and the selection of the sequence can be customized by the user using 4 variations. They are,      
+* **Syntax :** `uvm_sequence_lib_mode selection_mode` 
+It specifies the mode or the order in which the sequences to be executed and the selection of the sequence can be customized by the user using 4 variations. They are,  
+
+| Enum Value |Description|      
+|:-----------|:---------|     
+|UVM_SEQ_LIB_RAND | Random sequence selection (Default selection_mode). | 
+|UVM_SEQ_LIB_RANDC | Random cyclic sequence selection |  
+|UVM_SEQ_LIB_ITEM | Emit only items, no sequence execution |  
+|UVM_SEQ_LIB_USER|Apply a user-defined random-selection algorithm|
+    
    
 1. Select rand : The index variable that is randomized to select the next sequence to execute when in `UVM_SEQ_LIB_RAND` mode.  
-2. Select randc : The index variable that is randomized to select the next sequence to execute when in `UVM_SEQ_LIB_RANDC` mode.  
-3. select sequence : Generates an index used to select the next sequence to execute.  Overrides must return a value between 0 and max, inclusive.  Used only for `UVM_SEQ_LIB_USER` selection mode.     
-4. Select item : Generates data items only, no sequence is executed by using `UVM_SEQ_LIB_ITEM` mode.   
+2. Select randc : The index variable that is randomized to select the next sequence to execute when in `UVM_SEQ_LIB_RANDC` mode.
+3. Select item : Generates data items only, no sequence is executed by using `UVM_SEQ_LIB_ITEM` mode.          
+4. select sequence : Generates an index used to select the next sequence to execute.  Overrides must return a value between 0 and max, inclusive.  Used only for `UVM_SEQ_LIB_USER` selection mode.       
 
     
 ## Sequence Registration :  

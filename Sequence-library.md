@@ -108,12 +108,78 @@ It specifies the mode or the order in which the sequences to be executed and the
 ## Sequence Registration :  
 All classes of sequences are derived directly from `uvm_sequence` (as shown in figure 2) and those sequences are merged into a single sequence using `uvm_sequence_library`. This sequence_library has to be registered with the factory using `uvm-sequence_library_utils` macro. 
    
-This class must be instantiated and also need to create constructor while using in the other classes. We also need to call `init_sequence_library` in the constructor in order to setup and construct the library infrastructure. Init library cannot have a task body, cannot define its own sequence but it can only have predefined sequences into the library.
+This class must be instantiated and also need to create constructor while using in the other classes. We also need to call `init_sequence_library` in the constructor in order to setup and construct the library infrastructure. Init library cannot have a task body, cannot define its own sequence but it can only have predefined sequences into the library.   
+* **Example :**   
+ 
+                   class environment extends uvm_env;
+
+                          `uvm_component_utils(environment)
+                            agent a;
+                        function new(string name="environment",uvm_component parent=null);
+                             super.new(name,parent);
+                       endfunction
+
+                        virtual function void build_phase(uvm_phase phase);
+                            super.build_phase(phase);
+                            a=agent::type_id::create("a",this);
+                        endfunction
+
+                   endclass
+
+                   class test extends uvm_test;
+                      `uvm_component_utils(test)
+                        my_seq_lib seq_lib;
+                        sequence1 s1;
+                        sequence2 s2;
+                        environment env;
+
+                        function new(string name="test",uvm_component parent=null);
+                             super.new(name,parent);
+                         endfunction
+
+                        virtual function void build_phase(uvm_phase phase);
+                                super.build_phase(phase);
+                                env = environment::type_id::create("env",this);
+                                seq_lib=my_seq_lib::type_id::create("seq_lib");
+                                s1=sequence1::type_id::create("s1");
+                                s2=sequence2::type_id::create("s2");
+                         endfunction
+
+                          virtual task run_phase(uvm_phase phase);
+                                   phase.raise_objection(this);
+                                   s1.start(env.a.seqr);
+                                   s2.start(env.a.seqr);
+                                   phase.drop_objection(this);
+                              endtask
+
+                        virtual task configure_phase(uvm_phase phase);
+                                   super.configure_phase(phase);
+                                   `uvm_info("config","add seq to lib",UVM_MEDIUM);
+                                   seq_lib.selection_mode=UVM_SEQ_LIB_RANDC;
+                                   seq_lib.min_random_count=1;
+                                   seq_lib.max_random_count=3;
+ 
+                                   seq_lib.add_typewide_sequence(s1.get_type());
+                                   seq_lib.add_typewide_sequence(s2.get_type());
+                                   seq_lib.init_sequence_library();
+                            endtask
+
+                    function void start_of_simulation_phase(uvm_phase phase);
+                          super.start_of_simulation_phase(phase);
+                          uvm_config_db#(uvm_sequence_base)::set(this,"env.a.seqr.main_phase","default_sequence",seq_lib);
+                    endfunction
+                endclass
+
+              module tb;
+                initial begin
+                    run_test("test");
+                 end
+              endmodule
+           
 
 
-    
-
-
+![uvm_seq_lib](https://user-images.githubusercontent.com/113417083/198808687-13d24315-90df-4f69-8a52-e220b54f4fe1.png)
+![uvm_seq_lib_report](https://user-images.githubusercontent.com/113417083/198812309-2f6dffb7-b0b0-4e12-bc99-65708933695f.png)
 
 
 

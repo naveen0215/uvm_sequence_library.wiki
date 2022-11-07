@@ -1,15 +1,16 @@
 Earlier we have seen TLM `put()` and `get()` methods which was having one-on-one connections that is either port-to-export or port-to-imp connections. whereas this analysis port are used for one-to many connections that is broadcast of transactions to any number of components or receivers(even if there is no receiver analysis port broadcasts the data). hence we can conclude it as analysis port may be connected to zero, one or many Analysis Exports.    
 
+![Analysis port](https://user-images.githubusercontent.com/113417083/200270243-95c6fea9-fd0b-4750-baab-e1a64a0c3f4f.png)
 
-`uvm_analysis_port` :  Broadcast port
+`uvm_analysis_port` : ** Broadcast port**
 
 The uvm_analysis_port is a specialized TLM port which has non-blocking function, write(). The uvm_analysis_port calls an analysis_port.write(transaction) method to broadcast a transaction. A uvm_analysis_port can be connected to other uvm_analysis_ports, uvm_analysis_exports and uvm_analysis_imps.
 
-`uvm_analysis_export` : Transfer port
+`uvm_analysis_export` : **Transfer port**
 
 The uvm_analysis_export is similar to a transfer‐point connection and it lies between the broadcasting uvm_analysis_port source and each uvm_analysis_imp termination point. uvm_analysis_export(s) can be viewed as a transfer port.
 
-`uvm_analysis_imp` : Termination port
+`uvm_analysis_imp` : **Termination port**
 
 Each uvm_analysis_imp defines a `write() `method that is executed when the analysis port calls the write() method. In the parent environment, the analysis port gets connected to the analysis export of the desired components, such as coverage collectors and scoreboards in a typical UVM testbench.       
 
@@ -192,6 +193,8 @@ Finally we extended the test class from uvm_test and we instatiated and created 
 
 ![analysis_port1](https://user-images.githubusercontent.com/113417083/200255836-094e3fc0-a1de-4419-b960-3aaff15fb447.png)
 
+
+From the above output snaps, we can see that componentB is sending the data to consumers and all 3 consumers are driving or receiving the same output from componentB.  
 
 
 

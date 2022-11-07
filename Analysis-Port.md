@@ -2,7 +2,7 @@ Earlier we have seen TLM `put()` and `get()` methods which was having one-on-one
 
 ![Analysis port](https://user-images.githubusercontent.com/113417083/200270243-95c6fea9-fd0b-4750-baab-e1a64a0c3f4f.png)
 
-`uvm_analysis_port` : ** Broadcast port**
+`uvm_analysis_port` : **Broadcast port**
 
 The uvm_analysis_port is a specialized TLM port which has non-blocking function, write(). The uvm_analysis_port calls an analysis_port.write(transaction) method to broadcast a transaction. A uvm_analysis_port can be connected to other uvm_analysis_ports, uvm_analysis_exports and uvm_analysis_imps.
 

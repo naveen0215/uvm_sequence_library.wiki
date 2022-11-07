@@ -183,4 +183,15 @@ We extended 3 different class sub1,sub2 and sub3 from uvm_component. Since this 
 
 We extended my_env class from uvm_env and instantiated the producer and the consumer classes with a name and also at this level it is very easier to have connection between the components.So, we created object for the instantiated classes during the build_phase and during the connect phase we connected the producer_port to the consumer_port.
 
-Finally we extended the test class from uvm_test and we instatiated and created a object using create method for derived env class. Also during end_of_elaboration_phase we are printing the whole topology which includes the name of derived class and the base class. 
+Finally we extended the test class from uvm_test and we instatiated and created a object using create method for derived env class. Also during `end_of_elaboration_phase` we are printing the whole topology which includes the name of derived class and the base class. 
+
+* **Output:**
+
+![analysis_port](https://user-images.githubusercontent.com/113417083/200257252-1b30b35c-3fd9-40b2-84fa-beb267093f98.png)
+
+
+![analysis_port1](https://user-images.githubusercontent.com/113417083/200255836-094e3fc0-a1de-4419-b960-3aaff15fb447.png)
+
+
+
+

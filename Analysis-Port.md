@@ -11,13 +11,9 @@ The uvm_analysis_export is similar to a transfer‐point connection and it lies 
 
 `uvm_analysis_imp` : Termination port
 
-Each uvm_analysis_imp defines a `write() `method that is executed when the analysis port calls the write() method. In the parent environment, the analysis port gets connected to the analysis export of the desired components, such as coverage collectors and scoreboards in a typical UVM testbench.   
+Each uvm_analysis_imp defines a `write() `method that is executed when the analysis port calls the write() method. In the parent environment, the analysis port gets connected to the analysis export of the desired components, such as coverage collectors and scoreboards in a typical UVM testbench.       
 
      
-
-
-
-
 
 The uvm_analysis_port is a specialized TLM class which consists of a function write() and this can be used to transfer the data from where we need. This port also contains list of analysis exports and analysis implementations that are connected to it. Later by using the analysis_port.write() in one component we can broadcast the data to each connected exports.    
  
@@ -29,7 +25,9 @@ The uvm_analysis_port is a specialized TLM class which consists of a function wr
                    .....   
            endclass    
 
+**Example:**
 
+![analysis-port](https://user-images.githubusercontent.com/113417083/200236277-8a0a0352-f8c5-4201-b92a-26bb2ac1775a.gif)
   
 
 

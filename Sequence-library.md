@@ -27,7 +27,9 @@ Sequences can be registered with a sequence library either by using a macro or f
 Code snippets for multiple uvm components and objects are shown below.  
 
 
-**1. Calling “add_typewide_sequence” from sequence library:**
+**1. Calling “add_typewide_sequence” from sequence library:**  
+
+`add_typewide_sequence()`is one of the method for registering the multiple sequences into a single `sequence_library`. This syntax is used when we are defining the sequences inside the sequence library class.
 
 
        class my_seq_lib extends uvm_sequence_library #(my_packet);
@@ -40,7 +42,10 @@ Code snippets for multiple uvm components and objects are shown below.
           . . .
         endclass: my_seq_lib
 
-**2. Calling “add_sequence” from testcase:**
+**2. Calling “add_sequence” from testcase:**   
+
+`add_sequence()`is one of the method for registering the multiple sequences into a single `sequence_library`. This syntax is used when we are defining the sequences inside the test class.
+
 
            class my_test extends uvm_test;
             . . .
@@ -53,7 +58,9 @@ Code snippets for multiple uvm components and objects are shown below.
               . . .
             endclass  
 
-****3. Calling “uvm_add_to_seq_lib” from testcase:****
+**3. Calling “uvm_add_to_seq_lib” from testcase:**  
+
+`uvm_add_to_seq_lib()` is one of the method for registering the multiple sequences into a single `sequence_library`. This syntax is used when we are defining the sequences inside the test class and that too outside uvm_phases.
 
                 class my_test extends uvm_test;
 
@@ -64,7 +71,10 @@ Code snippets for multiple uvm components and objects are shown below.
                endclass    
 
 
-**4. Calling “add_typewide_sequences” from sequence library:**
+**4. Calling “add_typewide_sequences” from sequence library:**    
+
+`add_typewide_sequences()`is one of the method for registering the multiple sequences into a single `sequence_library`. This syntax is used when we are defining the sequences inside the sequence library class. Instead of adding each sequence one by one into the sequence_library, we can driectly add multiple sequences with the use of only one add_typewide_sequences(). By observing the below code snippet we can have the understand this method.
+
 
                    class my_seq_lib extends uvm_sequence_library #(my_packet);
                     . . .
@@ -76,7 +86,11 @@ Code snippets for multiple uvm components and objects are shown below.
                      . . .
                      endclass: my_seq_lib  
 
-**5. Calling “add_sequences’ from testcase:**
+**5. Calling “add_sequences’ from testcase:**  
+
+`add_sequences()`is one of the method for registering the multiple sequences into a single `sequence_library`. This syntax is used when we are defining the sequences inside the test class. Instead of adding each sequence one by one into the sequence_library, we can driectly add multiple sequences with the use of only one add_sequences(). By observing the below code snippet we can have the understand this method.
+
+
 
                           class my_test extends uvm_test;
                              . . .
@@ -89,14 +103,12 @@ Code snippets for multiple uvm components and objects are shown below.
                              . . .
                           endclass    
 
-## 2. Sequence Library Controls :   
+## 2. Sequence Library Controls :    
 
-Library behavior is controlled by properties.   
-1. `min_random_count` : Lower constraint for random number (default 10).
-2. `max_random_count` : Upper constraint for random number (default 10).
+**Selection mode:**    
 
-**Selection mode:**  
-* **Syntax :** `uvm_sequence_lib_mode selection_mode` 
+* **Syntax :** `uvm_sequence_lib_mode selection_mode`   
+
 It specifies the mode or the order in which the sequences to be executed and the selection of the sequence can be customized by the user using 4 variations. They are,  
 
 | Enum Value |Description|      
@@ -112,6 +124,12 @@ It specifies the mode or the order in which the sequences to be executed and the
 3. Select item : Generates data items only, no sequence is executed by using `UVM_SEQ_LIB_ITEM` mode.          
 4. select sequence : Generates an index used to select the next sequence to execute.  Overrides must return a value between 0 and max, inclusive.  Used only for `UVM_SEQ_LIB_USER` selection mode.       
 
+
+Library behavior is controlled by properties.   
+1. `min_random_count` : Lower constraint for random number (default 10).
+2. `max_random_count` : Upper constraint for random number (default 10).   
+
+This min and max random count helps in execution of sequence library class. There will be random number generated between this range and for that number of times the sequence library gets executed. For example, if there are 3 sequences added into a sequence_library and if min_random_count=5 and max_random_count=9, then the simulator will choose a number between this range(lets say it as 7). Generally the execution of the sequences depends on the selection_mode(here lets us consider "randc" mode),then sequence1,sequence2 and sequence3 are executed for 2 times each and any one sequence will be executed for one more iteration.
     
 ## Sequence Registration :  
 All classes of sequences are derived directly from `uvm_sequence` (as shown in figure 2) and those sequences are merged into a single sequence using `uvm_sequence_library`. This sequence_library has to be registered with the factory using `uvm-sequence_library_utils` macro. 

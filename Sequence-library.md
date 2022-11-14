@@ -138,75 +138,65 @@ This class must be instantiated and also need to create constructor while using 
   
 * **Example :**   
  
-                   class environment extends uvm_env;
+```
+     class my_seq_lib extends uvm_sequence_library#(transaction);
+          `uvm_object_utils(my_seq_lib)
+          `uvm_sequence_library_utils(my_seq_lib)
+           seq1 s1;
+           seq2 s2;
+                  
+           function new(string name="my_seq_lib");
+                 super.new(name);
+              selection_mode=UVM_SEQ_LIB_RANDC;
+              min_random_count=5;
+              max_random_count=10;
 
-                          `uvm_component_utils(environment)
-                            agent a;
-                        function new(string name="environment",uvm_component parent=null);
-                             super.new(name,parent);
-                       endfunction
+             s1=seq1::type_id::create("s1");
+             s2=seq2::type_id::create("s2");
+             add_typewide_sequence(s1.get_type());
+             add_typewide_sequence(s2.get_type());
 
-                        virtual function void build_phase(uvm_phase phase);
-                            super.build_phase(phase);
-                            a=agent::type_id::create("a",this);
-                        endfunction
+             init_sequence_library();
+       endfunction
 
-                   endclass
+  endclass
 
-                   class test extends uvm_test;
-                      `uvm_component_utils(test)
-                        my_seq_lib seq_lib;
-                        sequence1 s1;
-                        sequence2 s2;
-                        environment env;
 
-                        function new(string name="test",uvm_component parent=null);
-                             super.new(name,parent);
-                         endfunction
 
-                        virtual function void build_phase(uvm_phase phase);
-                                super.build_phase(phase);
-                                env = environment::type_id::create("env",this);
-                                seq_lib=my_seq_lib::type_id::create("seq_lib");
-                                s1=sequence1::type_id::create("s1");
-                                s2=sequence2::type_id::create("s2");
-                         endfunction
+ class test extends uvm_test;
+   `uvm_component_utils(test)
+     my_seq_lib seq_lib;
+    environment env;
 
-                          virtual task run_phase(uvm_phase phase);
-                                   phase.raise_objection(this);
-                                   s1.start(env.a.seqr);
-                                   s2.start(env.a.seqr);
-                                   phase.drop_objection(this);
-                              endtask
+  function new(string name="test",uvm_component parent=null);
+    super.new(name,parent);
+  endfunction
 
-                        virtual task configure_phase(uvm_phase phase);
-                                   super.configure_phase(phase);
-                                   `uvm_info("config","add seq to lib",UVM_MEDIUM);
-                                   seq_lib.selection_mode=UVM_SEQ_LIB_RANDC;
-                                   seq_lib.min_random_count=1;
-                                   seq_lib.max_random_count=3;
- 
-                                   seq_lib.add_typewide_sequence(s1.get_type());
-                                   seq_lib.add_typewide_sequence(s2.get_type());
-                                   seq_lib.init_sequence_library();
-                            endtask
+  virtual function void build_phase(uvm_phase phase);
+     super.build_phase(phase);
+     env = environment::type_id::create("env",this);
+     seq_lib=my_seq_lib::type_id::create("seq_lib");
+  endfunction
 
-                    function void start_of_simulation_phase(uvm_phase phase);
-                          super.start_of_simulation_phase(phase);
-                          uvm_config_db#(uvm_sequence_base)::set(this,"env.a.seqr.main_phase","default_sequence",seq_lib);
-                    endfunction
-                endclass
+  virtual task run_phase(uvm_phase phase);
+    phase.raise_objection(this);
+     uvm_config_db#(uvm_sequence_base)::set(this,"env.a.seqr.main_phase","default_sequence",seq_lib);
+     seq_lib.print();
+   phase.drop_objection(this);
+  endtask
 
-              module tb;
-                initial begin
-                    run_test("test");
-                 end
+endclass
+
+   module tb;
+     initial begin
+       run_test("test");
+      end
               endmodule
 
+```
+In the above example, we extended sequence1 and sequence 2 from the uvm_sequence and for that we created a factory in the method by using the create method. Also we extend the class name by my_seq_lib by using UVM inbuild library uvm_sequence_library and after that initializing the Factory registration Macro. Then declaring the constructor method. seq_lib,s1 and s2 are the handles of the sequence library and seq classes. By using the following syntax, created the Factory method `handle_name= class_name::type_id::create("handle_name");`    
 
-In the above example, we extended sequence1 and sequence 2 from the uvm_sequence and for that we created a factory in the method by using the create method. Also we extend the class name by my_seq_lib by using UVM inbuild library uvm_sequence_library and after that initializing the Factory registration Macro. Then declaring the constructor method. seq_lib,s1 and s2 are the handles of the sequence library and seq classes. By using the following syntax, created the Factory method handle_name= class_name::type_id::create("handle_name");    
-
-Library behavior is controlled by properties that is `min_random_count` and `max_random_count` and it generates a random number between that range. For the selection of sequences from the library we have selection modes. In this example we used `randc` as a selection mode and we used `init_sequence_library` to include the sequences into our sequence_library which is my_seq_lib in our example.          
+Library behavior is controlled by properties that is `min_random_count` and `max_random_count` and it generates a random number between that range. For the selection of sequences from the library we have selection modes. In this example we used `randc` as a selection mode and we used `init_sequence_library` to set and construct the sequence_library class in order to generate the sequences from sequence_library we used `uvm_config_db` method. In our example the field name for config_db is `default_sequence` which internally generates the random sequence based on the specified selection_mode and passes that sequence to sequence_libary without calling any get method in sequence_library class. This is because `default_sequence` field internally have a get method which is pointing to the `sequence_library` class.        
 
 * **Output Snap :**
 ![uvm_seq_lib](https://user-images.githubusercontent.com/113417083/198808687-13d24315-90df-4f69-8a52-e220b54f4fe1.png) 

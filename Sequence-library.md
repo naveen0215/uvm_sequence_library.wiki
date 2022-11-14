@@ -36,8 +36,8 @@ Code snippets for multiple uvm components and objects are shown below.
            . . .
            function new(string name = "my_seq_lib");
            . . .
-              add_typewide_sequence(my_seq::get_type());
-              add_typewide_sequence(my_seq2::get_type());
+              add_typewide_sequence(my_seq.get_type());
+              add_typewide_sequence(my_seq2.get_type());
            endfunction
           . . .
         endclass: my_seq_lib
@@ -52,8 +52,8 @@ Code snippets for multiple uvm components and objects are shown below.
 
                  virtual function void build_phase(uvm_phase phase);
                   . . .
-                       seq_lib.add_sequence(my_seq::get_type());
-                       seq_lib.add_sequence(my_seq2::get_type());
+                       seq_lib.add_sequence(my_seq.get_type());
+                       seq_lib.add_sequence(my_seq2.get_type());
                   endfunction: build_phase
               . . .
             endclass  
@@ -80,8 +80,8 @@ Code snippets for multiple uvm components and objects are shown below.
                     . . .
                         function new(string name = "my_seq_lib");
                          . . .
-                            add_typewide_sequences({my_seq::get_type(),
-                             my_seq2::get_type()});
+                            add_typewide_sequences({my_seq.get_type(),
+                             my_seq2.get_type()});
                          endfunction
                      . . .
                      endclass: my_seq_lib  
@@ -97,8 +97,8 @@ Code snippets for multiple uvm components and objects are shown below.
 
                               virtual function void build_phase(uvm_phase phase);
                                  . . .
-                                 seq_lib.add_sequences({my_seq::get_type(),
-                                 my_seq2::get_type()});
+                                 seq_lib.add_sequences({my_seq.get_type(),
+                                 my_seq2.get_type()});
                               endfunction: build_phase
                              . . .
                           endclass    
@@ -129,12 +129,13 @@ Library behavior is controlled by properties.
 1. `min_random_count` : Lower constraint for random number (default 10).
 2. `max_random_count` : Upper constraint for random number (default 10).   
 
-This min and max random count helps in execution of sequence library class. There will be random number generated between this range and for that number of times the sequence library gets executed. For example, if there are 3 sequences added into a sequence_library and if min_random_count=5 and max_random_count=9, then the simulator will choose a number between this range(lets say it as 7). Generally the execution of the sequences depends on the selection_mode(here lets us consider "randc" mode),then sequence1,sequence2 and sequence3 are executed for 2 times each and any one sequence will be executed for one more iteration.
+This min and max random count helps in execution of sequence library class. There will be random number generated between this range and for that number of times the sequence library gets executed. For example, if there are 3 sequences added into a sequence_library and if min_random_count=5 and max_random_count=9, then the simulator will choose a number between this range(lets say it as 7). Generally the execution of the sequences depends on the selection_mode(here let us consider "randc" mode),then sequence1,sequence2 and sequence3 are executed for 2 times each and any one sequence will be executed for one more iteration.
     
 ## Sequence Registration :  
-All classes of sequences are derived directly from `uvm_sequence` (as shown in figure 2) and those sequences are merged into a single sequence using `uvm_sequence_library`. This sequence_library has to be registered with the factory using `uvm-sequence_library_utils` macro. 
+All classes of sequences are derived directly from `uvm_sequence` (as shown in figure 2) and those sequences are merged into a single sequence using `uvm_sequence_library`. This sequence_library has to be registered with the factory using `uvm_sequence_library_utils` macro. 
    
-This class must be instantiated and also need to create constructor while using in the other classes. We also need to call `init_sequence_library` in the constructor in order to setup and construct the library infrastructure. Init library cannot have a task body, cannot define its own sequence but it can only have predefined sequences into the library.   
+This class must be instantiated and also need to create constructor while using in the other classes. We also need to call `init_sequence_library` in the constructor in order to setup and construct the library infrastructure. Init library cannot have a task body, cannot define its own sequence but it can only have predefined sequences into the library. 
+  
 * **Example :**   
  
                    class environment extends uvm_env;

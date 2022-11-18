@@ -51,8 +51,8 @@ class test;
 constraint c1 { a >= 2;a <= 9; }
  function void display();
   int c;
-void'(std::randomize(this));
-  $display("using std_randomize %0d ,%d",a,b);
+if (std::randomize(this));
+  $display("using std_randomize %0d , %d",a,b);
    if (randomize(a))
      $display("randomize(a) %0d",a);
   if (std::randomize(a));
@@ -78,9 +78,17 @@ t.display();
 end
 endmodule
 ```
-In this example, we declared int type 'a' and rand bit type 'b' variables in the class test and inside the display function we declared local variable 'c'. 
+In this example, we declared int type 'a' and rand bit type 'b' variables in the class test and inside the display function we declared local variable 'c'. So, when we use std::randomize(this) only the 'a' and 'b' variables are randomized leaving the local variable 'c. Even we can randomize the local variable and can give inline constraints by using "with" clause. 
 
 * **Output:** 
 ![class_rand](https://user-images.githubusercontent.com/113417083/202614004-6be866f3-ce48-48a1-b1dc-418e7f355048.png)
 
+From the above output we can see the exact operation of `std:randomize()`, this function is strictly applicable only to the local variables. Even though there is constraint defined for variable 'a' within the class, std::randomize(a) is not considering that global constraint as it is totally dependent on its inline constraint. Since there is no inline constraint for `std::randomize(a)`, the simulator is considering the entire range of 'a'.   
 
+ Whereas for variable 'c' we have declared a inline construct whose range is between 1 to 4. Hence, the output of c is between this range. 
+
+
+**Limitations:**
+1.  `std::randomize(variable)` considers only its inline constraint, or else it will consider its declared default range for randomization.
+2. std::randomize(this) is applicable only for randomizing the class variables. But this function will not consider the locally declared variables inside any function, hence there is more chance of missing some data during randomization.
+3. std::randomize(variable) is applicable only for locally declared variables. It cannot be accessed in any other functions or class.  

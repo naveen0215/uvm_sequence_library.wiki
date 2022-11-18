@@ -75,7 +75,7 @@ t.display();
 end
 endmodule
 ```
-In this example,
+In this example, we declared rand v0
 
 * **Output:** 
 ![class_rand](https://user-images.githubusercontent.com/113417083/202614004-6be866f3-ce48-48a1-b1dc-418e7f355048.png)

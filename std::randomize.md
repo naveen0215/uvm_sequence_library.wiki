@@ -1,4 +1,4 @@
-std::randomize() is also called a Scope-Randomize Function. Scope randomize gives you the ability to randomize variables that are not members of a Class and even multiple variables can be randomized at the same time with either of the methods shown below. This scope randomize is generally done for the local variables which are declared without the rand function and also users can specify random constraints for it. Even it can accept the inline constraints using the “with” clause. Below there are some syntaxes for declaring the std::randomize function.    
+`std::randomize()` is also called a Scope-Randomize Function. Scope randomize gives you the ability to randomize variables that are not members of a Class and even multiple variables can be randomized at the same time with either of the methods shown below. This scope randomize is generally done for the local variables which are declared without the rand function and also users can specify random constraints for it. Even it can accept the inline constraints using the “with” clause. Below there are some syntaxes for declaring the std::randomize function.    
 
 * **Syntax:**   
 ```
@@ -33,14 +33,14 @@ bit [3:0]e;
 endmodule
 
 ```
-In the above example, we declared 5 local variables. These variables are randomized using std::randomize(), even all the variables can be randomized at the same time by passing multiple variables as arguments to the randomize() function. Even we can specify our own inline constraints to the randomizing variables. This is an advantage for randomizing the local variables and even in the module we can randomize multiple variables at the same time just like class_handle.randomize();
+In the above example, we declared 5 local variables. These variables are randomized using `std::randomize()`, even all the variables can be randomized at the same time by passing multiple variables as arguments to the randomize() function. Even we can specify our own inline constraints to the randomizing variables. This is an advantage for randomizing the local variables and even in the module we can randomize multiple variables at the same time just like `class_handle.randomize();`
 
 * **Output: ** 
 ![std_rand](https://user-images.githubusercontent.com/113417083/202613804-29e0ccb3-28e0-4f12-91da-bc38dffb5499.png)
 
 ### Using std::randomize inside the class:    
  
-If we randomize the variables using class_handle.randomize only those variables which are of type rand and randc are randomized. In order to overcome this we can use std::randomize(this), which will randomize all the variables of that class. But, the variables which are local to any function are not randomized, this is the main drawback of this std::randomize() function. For this local variables we need to randomize again using std function.
+If we randomize the variables using class_handle.randomize only those variables which are of type rand and randc are randomized. In order to overcome this we can use `std::randomize(this)`, which will randomize all the variables of that class. But, the variables which are local to any function are not randomized, this is the main drawback of this std::randomize() function. For this local variables we need to randomize again using std function.
 
 
 * **Example:**  
@@ -78,7 +78,7 @@ t.display();
 end
 endmodule
 ```
-In this example, we declared int type 'a' and rand bit type 'b' variables in the class test and inside the display function we declared local variable 'c'. So, when we use std::randomize(this) only the 'a' and 'b' variables are randomized leaving the local variable 'c. Even we can randomize the local variable and can give inline constraints by using "with" clause. 
+In this example, we declared int type 'a' and rand bit type 'b' variables in the class test and inside the display function we declared local variable 'c'. So, when we use `std::randomize(this)` only the 'a' and 'b' variables are randomized leaving the local variable 'c. Even we can randomize the local variable and can give inline constraints by using "with" clause. 
 
 * **Output:** 
 ![class_rand](https://user-images.githubusercontent.com/113417083/202614004-6be866f3-ce48-48a1-b1dc-418e7f355048.png)
@@ -90,5 +90,5 @@ From the above output we can see the exact operation of `std:randomize()`, this 
 
 **Limitations:**
 1.  `std::randomize(variable)` considers only its inline constraint, or else it will consider its declared default range for randomization.
-2. std::randomize(this) is applicable only for randomizing the class variables. But this function will not consider the locally declared variables inside any function, hence there is more chance of missing some data during randomization.
-3. std::randomize(variable) is applicable only for locally declared variables. It cannot be accessed in any other functions or class.  
+2. `std::randomize(this)` is applicable only for randomizing the class variables. But this function will not consider the locally declared variables inside any function, hence there is more chance of missing some data during randomization.
+3. `std::randomize(variable)` is applicable only for locally declared variables. It cannot be accessed in any other functions or class.  

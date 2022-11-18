@@ -75,7 +75,7 @@ t.display();
 end
 endmodule
 ```
-In this example, we declared rand v0
+In this example, we declared int type 'a' and rand bit type 'b' variables in class test and inside display function we declared local variable 'c'. so, if we randomize the variables using class_handle.randomize only the variable 9ob
 
 * **Output:** 
 ![class_rand](https://user-images.githubusercontent.com/113417083/202614004-6be866f3-ce48-48a1-b1dc-418e7f355048.png)

@@ -9,18 +9,75 @@ std::randomize (variable-1, variable-2 ... variable-n);
 std::randomize (variable-1, variable-2 ... variable-n) with { constraint's; };
 ```  
 
-* **Example:**   
+* **Example:**     
 
+```
+module std_random;
+bit [3:0]a;
+bit [3:0]b;
+bit [3:0]c;
+bit [3:0]d;
+bit [3:0]e;
+ initial begin
+  repeat(4)begin
+  void'( std ::randomize(a));
+  $display("value of a  %d",a);
+  void'(std::randomize(b) with  {b>6; a<12;});
+  $display("value of b :%d",b);
+  void'(std::randomize(c,d) with  {c<4; d<3;});
+  $display("value of c :%d and d  %d ",c,d);
+  void'(std::randomize(e) with  {e inside {[1:4]};});
+   $display("value of e :%d ",e);
+   end
+ end
+endmodule
 
+```
+In the above example we declared 5 local variables. These variables are randomized using std::randomize() , even all the variables can be randomized at the same time by passing multiple variables as arguments to the randomize() function. Even we can specify our own inline constraints to the randomizing variables. This is an advantage for randomizing the local variables and even in the module we are able randomize multiple variables at the same time just like class_handle.randomize();
 
+* **Output: ** 
+![std_rand](https://user-images.githubusercontent.com/113417083/202613804-29e0ccb3-28e0-4f12-91da-bc38dffb5499.png)
 
+### Using std::randomize inside class:    
 
+* **Example:** 
+```
+class test;
+  int a;
+  rand bit [2:0]b;
+constraint c1 { a >= 2;a <= 9; }
+ function void display();
+  int c;
+void'(std::randomize(this));
+  $display("using std_randomize %0d ,%d",a,b);
+   if (randomize(a))
+     $display("randomize(a) %0d",a);
+  if (std::randomize(a));
+     $display("using std_randomize(a) %0d",a);
+  if(std::randomize(b))
+    $display("using std_randomize b: %0d",b);
+  if (std::randomize(c) with {c>1;
+                            c<4;})
+     $display("using std_randomize with constraint,c: %0d",c);
+ if (this.randomize());
+      $display("this randomize %0d %d",a,b);
 
+    endfunction
 
+  endclass
 
+ module tb;
+test t;
+ initial begin
+  t=new();
+repeat (3)
+t.display();
+end
+endmodule
+```
+In this example,
 
-
-
- You can use std lib's std::randomize() to randomize a class member variable, but if you try to use Class's randomize() call to randomize a function or task scope variable, as shown in example 1.2, you'll get the following type of compilation error.
+* **Output:** 
+![class_rand](https://user-images.githubusercontent.com/113417083/202614004-6be866f3-ce48-48a1-b1dc-418e7f355048.png)
 
 
